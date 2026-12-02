@@ -639,7 +639,6 @@
     let totalSecondsSpent = 0;
     let totalTimerInterval = null;
 
-    // Állapotok a 2., 3. és 6. feladathoz
     let station2Choices = {};
     let station3Order = [];
     let draggedIndex = null;
@@ -682,7 +681,7 @@
             id: "m5",
             term: "Balkán-háborúk (1912–1913)",
             letter: "P",
-            correct: "Két helyi háború, amelyekben a balkáni államok előbb az Oszmán Birodalom, majd egymás ellen harcoltak."
+            correct: "Két helyi háború, amelyekben a balkáni államok előbb Olaszország, majd egymás ellen harcoltak."
           }
         ],
         options: [
@@ -690,7 +689,7 @@
           "Az egyes népek önálló nemzetállamra és függetlenségre irányuló törekvései.",
           "Németország és Franciaország éles gyarmati összetűzései Észak-Afrikában (1905, 1911).",
           "Délkelet-Európa gúnyneve, ahol a nagyhatalmak és kis államok ellentétei bármikor háborút robbanthattak ki.",
-          "Két helyi háború, amelyekben a balkáni államok előbb az Oszmán Birodalom, majd egymás ellen harcoltak."
+          "Két helyi háború, amelyekben a balkáni államok előbb Olaszország, majd egymás ellen harcoltak."
         ],
         cipherTitle: "🔐 Titkos kódfejtő kulcs: Anagramma!",
         cipherText: "A helyes párosítások kiadták a zár 5 összekevert betűjét. Rendezd át a betűket úgy, hogy egy olyan 5 betűs fegyver nevét kapd, amelynek poráról a Balkánt is elnevezték!",
@@ -710,7 +709,7 @@
           { id: "g3", name: "Osztrák–Magyar Monarchia", codeNum: "1", correct: "Központi hatalmak" },
           { id: "g4", name: "Franciaország", codeNum: "9", correct: "Antant" },
           { id: "g5", name: "Orosz Birodalom", codeNum: "2", correct: "Antant" },
-          { id: "g6", name: "Olaszország", codeNum: "8", correct: "Központi hatalmak" }
+          { id: "g6", name: "Oszmán Birodalom", codeNum: "8", correct: "Központi hatalmak" }
         ],
         cipherTitle: "🔐 Titkos kódfejtő kulcs: Számkód-szabály!",
         cipherText: "Megszerezted az országok titkos iratszámait! Képezz egy 4 jegyű kódot úgy, hogy először az ANTANT három országának számát írod le NÖVEKVŐ sorrendben, majd utána írod a KÖZPONTI HATALMAK legkisebb számát!",
@@ -767,45 +766,45 @@
         questions: [
           {
             id: "q1",
-            question: "1. Melyik híres német vadászpilótát nevezték „Vörös Bárónak” az első világháború légi harcaiban?",
+            question: "1. Milyen néven is emlegetik gyakran az első világháborút amiatt, hogy a modern ipar vívmányai itt mutatkoztak meg először tömegesen a harctereken?",
             options: [
-              { key: "A", text: "A) Ferdinand von Zeppelint" },
-              { key: "B", text: "B) Manfred von Richthofent" },
-              { key: "C", text: "C) Alfred von Schlieffent" },
-              { key: "D", text: "D) Paul von Hindenburgot" }
+              { key: "A", text: "A) A vitorlások háborújának" },
+              { key: "B", text: "B) A „gépek háborújának”" },
+              { key: "C", text: "C) A lovagok háborújának" },
+              { key: "D", text: "D) A várak háborújának" }
             ],
             correct: "B"
           },
           {
             id: "q2",
-            question: "2. Milyen néven vált ismertté a német hadsereg óriási, Párizst is nagy távolságból lövő ostromágyúja?",
+            question: "2. Hogyan nevezték a német haditengerészet tengeralattjáróit az első világháborúban?",
             options: [
-              { key: "A", text: "A) Kövér Berta" },
-              { key: "B", text: "B) Vasököl" },
-              { key: "C", text: "C) Fekete Villám" },
-              { key: "D", text: "D) Viharhozó" }
+              { key: "A", text: "A) U-bootoknak" },
+              { key: "B", text: "B) Zeppelineknek" },
+              { key: "C", text: "C) Harckocsiknak" },
+              { key: "D", text: "D) Mustárgáznak" }
             ],
             correct: "A"
           },
           {
             id: "q3",
-            question: "3. Melyik híres brit utasszállító hajót süllyesztette el egy német tengeralattjáró 1915-ben, ami nagy felháborodást keltett az Egyesült Államokban is?",
+            question: "3. Milyen támadásokat hajtottak végre a felderítő- és vadászrepülőgépek, valamint a Zeppelinek az égi párbajok mellett?",
             options: [
-              { key: "A", text: "A) A Titanicot" },
-              { key: "B", text: "B) A Britannicot" },
-              { key: "C", text: "C) A Lusitaniát" },
-              { key: "D", text: "D) Az Olympicot" }
+              { key: "A", text: "A) Tengeralattjárók vontatását" },
+              { key: "B", text: "B) Lövészárkok ásását" },
+              { key: "C", text: "C) Ellenséges városok bombázását" },
+              { key: "D", text: "D) Szögesdrót-akadályok építését" }
             ],
             correct: "C"
           },
           {
             id: "q4",
-            question: "4. Miért festették a harckocsikat, lövegeket és katonai járműveket szabálytalan, foltos mintázattal (álcázófestéssel) az első világháborúban?",
+            question: "4. Melyik új közelharci fegyver jelent meg a harctereken a harci gázok mellett a tananyag szerint?",
             options: [
-              { key: "A", text: "A) Hogy a katonák könnyebben felismerjék saját csapataikat a sötétben" },
-              { key: "B", text: "B) Hogy megvédjék a vaslemezeket a téli fagyástól és a rozsdásodástól" },
-              { key: "C", text: "C) Hogy ünnepélyesebben nézzenek ki a katonai díszszemléken" },
-              { key: "D", text: "D) Hogy a légi felderítők és az ellenséges tüzérség nehezebben vegye észre őket a terepen" }
+              { key: "A", text: "A) A lovassági kard" },
+              { key: "B", text: "B) A számszeríj" },
+              { key: "C", text: "C) A katapult" },
+              { key: "D", text: "D) A lángszóró" }
             ],
             correct: "D"
           }
@@ -1062,7 +1061,6 @@
           </div>
         `).join("");
       } else if (st.type === "ordering") {
-        // Garantáltan összekeverjük, hogy ne a helyes sorrendben induljon
         station3Order = [...st.items];
         do {
           station3Order.sort(() => Math.random() - 0.5);
@@ -1180,9 +1178,6 @@
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    // =========================================================================
-    // 2. ÁLLOMÁS SEGÉDFÜGGVÉNY: KÉTGOMBOS VÁLASZTÁS
-    // =========================================================================
     function selectAllianceChoice(itemId, value) {
       station2Choices[itemId] = value;
       const btnKh = document.getElementById(`btn-${itemId}-KH`);
@@ -1198,9 +1193,6 @@
       }
     }
 
-    // =========================================================================
-    // 3. ÁLLOMÁS SEGÉDFÜGGVÉNYEK: HÚZHATÓ / LÉPTETHETŐ SORBARENDEZŐ
-    // =========================================================================
     function renderOrderList(revealLetters) {
       const wrap = document.getElementById("order-list-wrap");
       if (!wrap) return;
@@ -1274,9 +1266,6 @@
       document.querySelectorAll(".order-card").forEach(el => el.classList.remove("drag-over"));
     }
 
-    // =========================================================================
-    // 6. ÁLLOMÁS SEGÉDFÜGGVÉNYEK: KATTINTHATÓ ÖSSZEFÜGGŐ SZÖVEG ÉS 1 SZÓ CSERE
-    // =========================================================================
     function renderCoherentPassage(verified) {
       const st = STATIONS[6];
       const box = document.getElementById("coherent-passage-box");
@@ -1367,9 +1356,6 @@
       renderCoherentPassage(false);
     }
 
-    // =========================================================================
-    // FELADAT ELLENŐRZÉSE (1. LÉPÉS)
-    // =========================================================================
     function checkStationAnswers() {
       const st = STATIONS[currentStation];
       const fb = document.getElementById("station-feedback");
@@ -1444,7 +1430,6 @@
         return;
       }
 
-      // MINDEN HELYES! Megjelenik a titkos kódfejtő kulcs panel
       fb.classList.add("hidden");
 
       if (st.type === "ordering") {
@@ -1465,9 +1450,6 @@
       document.getElementById("lock-code-input").focus();
     }
 
-    // =========================================================================
-    // KÓD ELLENŐRZÉSE ÉS TOVÁBBJUTÁS (2. LÉPÉS)
-    // =========================================================================
     function submitLockCode() {
       const st = STATIONS[currentStation];
       const rawInput = document.getElementById("lock-code-input").value.trim().toUpperCase().replace(/\s+/g, "");
@@ -1495,9 +1477,6 @@
       }
     }
 
-    // =========================================================================
-    // SZABADULÓSZOBÁBÓL VALÓ KIJUTÁS ÉS OKLEVÉL GENERÁLÁSA
-    // =========================================================================
     function finishEscapeRoom() {
       clearInterval(timerInterval);
       clearInterval(totalTimerInterval);
