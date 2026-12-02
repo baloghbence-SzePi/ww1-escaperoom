@@ -1,0 +1,1467 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A Titkos Béke-archívum Rejtélye – I. világháborús szabadulószoba</title>
+  <style>
+    :root {
+      --bg-dark: #14121d;
+      --bg-card: #1e1b2e;
+      --bg-card-soft: #26223a;
+      --border-subtle: rgba(217, 179, 108, 0.25);
+      --gold: #e6b85c;
+      --gold-light: #f7d994;
+      --amber: #f59e0b;
+      --emerald: #10b981;
+      --emerald-dark: #059669;
+      --rose: #f43f5e;
+      --sky: #38bdf8;
+      --text-main: #f4f1ea;
+      --text-muted: #bfb8cc;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: radial-gradient(circle at top, #231e38 0%, #14121d 65%);
+      color: var(--text-main);
+      min-height: 100vh;
+      line-height: 1.55;
+      padding-bottom: 48px;
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 0 18px;
+    }
+
+    /* HEADER */
+    header {
+      background: rgba(20, 18, 29, 0.92);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 14px 0;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(8px);
+    }
+
+    .header-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      font-size: 28px;
+      background: rgba(230, 184, 92, 0.14);
+      border: 1px solid rgba(230, 184, 92, 0.4);
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .brand h1 {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--gold-light);
+      letter-spacing: 0.2px;
+    }
+
+    .brand p {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .hud-box {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .team-badge {
+      background: var(--bg-card-soft);
+      border: 1px solid var(--border-subtle);
+      padding: 6px 12px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+    }
+
+    .team-badge strong {
+      color: var(--gold-light);
+    }
+
+    .timer-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #1a2634;
+      border: 2px solid var(--sky);
+      padding: 6px 14px;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: #e0f2fe;
+      transition: all 0.3s ease;
+    }
+
+    .timer-pill.warning {
+      background: #3b2610;
+      border-color: var(--amber);
+      color: #fef3c7;
+    }
+
+    .timer-pill.danger {
+      background: #3f121d;
+      border-color: var(--rose);
+      color: #ffe4e6;
+      animation: pulse 1s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.04); }
+    }
+
+    /* PROGRESS BAR */
+    .progress-tracker {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 8px;
+      margin: 22px 0 18px;
+    }
+
+    .step-pill {
+      background: var(--bg-card);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      padding: 8px 6px;
+      text-align: center;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      transition: all 0.25s;
+    }
+
+    .step-pill.active {
+      background: rgba(230, 184, 92, 0.16);
+      border-color: var(--gold);
+      color: var(--gold-light);
+      box-shadow: 0 0 15px rgba(230, 184, 92, 0.15);
+    }
+
+    .step-pill.done {
+      background: rgba(16, 185, 129, 0.16);
+      border-color: var(--emerald);
+      color: #a7f3d0;
+    }
+
+    /* CARDS & SECTIONS */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 20px;
+      padding: 26px;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.38);
+      margin-top: 20px;
+    }
+
+    .story-box {
+      background: linear-gradient(135deg, rgba(230, 184, 92, 0.12), rgba(56, 189, 248, 0.06));
+      border-left: 4px solid var(--gold);
+      border-radius: 12px;
+      padding: 16px 18px;
+      margin-bottom: 20px;
+      font-size: 0.96rem;
+    }
+
+    .story-box h3 {
+      color: var(--gold-light);
+      font-size: 1rem;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .badge-tag {
+      display: inline-block;
+      background: rgba(230, 184, 92, 0.18);
+      color: var(--gold-light);
+      border: 1px solid rgba(230, 184, 92, 0.4);
+      font-size: 0.75rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    h2.station-title {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 6px;
+    }
+
+    .station-subtitle {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      margin-bottom: 18px;
+    }
+
+    /* ARCHIVE BRIEF (Collapsible helper) */
+    details.archive-note {
+      background: var(--bg-card-soft);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      padding: 12px 16px;
+      margin-bottom: 20px;
+      font-size: 0.9rem;
+    }
+
+    details.archive-note summary {
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--sky);
+      user-select: none;
+    }
+
+    details.archive-note p {
+      margin-top: 10px;
+      color: #e2dfec;
+    }
+
+    /* FORM ELEMENTS */
+    .input-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin: 20px 0;
+    }
+
+    @media (max-width: 620px) {
+      .input-grid { grid-template-columns: 1fr; }
+      .progress-tracker { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    label.field-label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--gold-light);
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    input[type="text"], select {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: #12101a;
+      border: 1.5px solid rgba(230, 184, 92, 0.35);
+      color: #ffffff;
+      font-size: 0.96rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    input[type="text"]:focus, select:focus {
+      border-color: var(--gold);
+    }
+
+    .task-item {
+      background: var(--bg-card-soft);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 14px;
+      padding: 15px 16px;
+      margin-bottom: 12px;
+    }
+
+    .task-item-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 10px;
+      font-weight: 600;
+      font-size: 0.96rem;
+    }
+
+    .key-pill {
+      background: rgba(230, 184, 92, 0.16);
+      border: 1px solid rgba(230, 184, 92, 0.45);
+      color: var(--gold-light);
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 8px;
+      white-space: nowrap;
+    }
+
+    .radio-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .radio-option {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #161422;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 10px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 0.92rem;
+      transition: background 0.2s, border-color 0.2s;
+    }
+
+    .radio-option:hover {
+      background: #1f1c30;
+      border-color: rgba(230, 184, 92, 0.45);
+    }
+
+    .radio-option input[type="radio"] {
+      accent-color: var(--gold);
+      width: 17px;
+      height: 17px;
+    }
+
+    /* BUTTONS */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 22px;
+      border-radius: 13px;
+      font-weight: 800;
+      font-size: 0.98rem;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.12s, opacity 0.2s, background 0.2s;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #e6b85c, #d99b26);
+      color: #16120a;
+      width: 100%;
+      box-shadow: 0 6px 20px rgba(230, 184, 92, 0.25);
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(135deg, #f3ca74, #e5a935);
+    }
+
+    .btn-check {
+      background: linear-gradient(135deg, #38bdf8, #0284c7);
+      color: #081826;
+      width: 100%;
+      margin-top: 8px;
+    }
+
+    .btn-check:hover {
+      background: linear-gradient(135deg, #7dd3fc, #0ea5e9);
+    }
+
+    .btn-unlock {
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #042117;
+      white-space: nowrap;
+    }
+
+    .btn-unlock:hover {
+      background: linear-gradient(135deg, #34d399, #10b981);
+    }
+
+    /* FEEDBACK & CODE CIPHER BOX */
+    .feedback-msg {
+      margin-top: 14px;
+      padding: 12px 15px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    .feedback-error {
+      background: rgba(244, 63, 94, 0.15);
+      border: 1px solid rgba(244, 63, 94, 0.55);
+      color: #fecdd3;
+    }
+
+    .cipher-box {
+      margin-top: 22px;
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.14), rgba(230, 184, 92, 0.12));
+      border: 2px solid var(--emerald);
+      border-radius: 16px;
+      padding: 20px;
+    }
+
+    .cipher-box h4 {
+      color: #6ee7b7;
+      font-size: 1.08rem;
+      margin-bottom: 8px;
+    }
+
+    .clue-tokens {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 12px 0;
+    }
+
+    .clue-token {
+      background: #12101a;
+      border: 1.5px solid var(--gold);
+      color: var(--gold-light);
+      font-weight: 900;
+      font-size: 1.05rem;
+      padding: 6px 13px;
+      border-radius: 10px;
+    }
+
+    .lock-row {
+      display: flex;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .lock-row input {
+      text-transform: uppercase;
+      font-weight: 800;
+      letter-spacing: 2px;
+      font-size: 1.05rem;
+    }
+
+    /* MODAL FOR TIMEOUT */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 9, 16, 0.86);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 20px;
+    }
+
+    .modal-card {
+      background: var(--bg-card);
+      border: 2px solid var(--rose);
+      border-radius: 22px;
+      max-width: 460px;
+      width: 100%;
+      padding: 28px;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+    }
+
+    .modal-card .big-emoji {
+      font-size: 3rem;
+      margin-bottom: 10px;
+    }
+
+    .modal-card h3 {
+      font-size: 1.35rem;
+      color: #fda4af;
+      margin-bottom: 10px;
+    }
+
+    .modal-card p {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+    }
+
+    /* VICTORY & CERTIFICATE */
+    .cert-preview-wrap {
+      margin: 20px 0;
+      border: 2px solid var(--gold);
+      border-radius: 14px;
+      overflow: hidden;
+      background: #fffdf7;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    canvas#cert-canvas {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .victory-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    @media (max-width: 560px) {
+      .victory-actions { grid-template-columns: 1fr; }
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- FEJLÉC -->
+  <header>
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="brand-icon">🗝️</div>
+        <div>
+          <h1>A Titkos Béke-archívum Rejtélye</h1>
+          <p>I. világháborús történelmi szabadulószoba · 6 biztonsági zár</p>
+        </div>
+      </div>
+
+      <div id="game-hud" class="hud-box hidden">
+        <div class="team-badge">
+          Nyomozópáros: <strong id="hud-names"></strong>
+        </div>
+        <div id="timer-pill" class="timer-pill" title="Hátralévő idő ezen az állomáson">
+          ⏱️ <span id="timer-display">05:00</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- =================================================================== -->
+    <!-- KEZDŐKÉPERNYŐ: KERETTÖRTÉNET + PÁROS NEVEINEK BEKÉRÉSE              -->
+    <!-- =================================================================== -->
+    <section id="intro-section" class="card">
+      <span class="badge-tag">Küldetés eligazítás · 1918. november</span>
+      <h2 class="station-title">Üdvözlünk a Titkos Béke-archívumban!</h2>
+      <p class="station-subtitle">Kétfős történész-nyomozó csapatként kaptatok megbízást egy különleges küldetésre.</p>
+
+      <div class="story-box">
+        <h3>📜 A küldetés története</h3>
+        <p>
+          1918 őszén véget ért az első világháború, ám egy különleges, lepecsételt diplomáciai páncélterem mélyén ott maradt a <strong>Nagy Háború titkos béke-archívuma</strong>. Amikor beléptetek a terembe, a súlyos vasajtó mögöttetek becsukódott! A kijáratot <strong>6 egymás után nyíló biztonsági zár</strong> védi.
+        </p>
+        <p style="margin-top: 8px;">
+          Minden zárhoz egy történelmi fejezet feladata vezet el. Ha megoldjátok az adott állomás rejtvényét, megszereztek egy titkos kulcsot – de <strong>a kódot még nektek kell megfejtenetek</strong> belőle! Vigyázat: minden biztonsági zár <strong>5 perc múlva automatikusan visszazár</strong>, ha addig nem juttok tovább (ilyenkor csak az adott állomást kell újrakezdenetek).
+        </p>
+      </div>
+
+      <div class="input-grid">
+        <div>
+          <label class="field-label" for="player1-name">1. játékos neve *</label>
+          <input type="text" id="player1-name" placeholder="Pl. Kiss Bence" />
+        </div>
+        <div>
+          <label class="field-label" for="player2-name">2. játékos neve *</label>
+          <input type="text" id="player2-name" placeholder="Pl. Szabó Dóra" />
+        </div>
+      </div>
+
+      <div id="intro-error" class="feedback-msg feedback-error hidden" style="margin-bottom: 14px;">
+        Kérlek, mindkét csapattag nevét írjátok be az induláshoz!
+      </div>
+
+      <button class="btn btn-primary" onclick="startEscapeRoom()">
+        🚀 Belépés az archívumba és az 1. zár indítása →
+      </button>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- HALADÁSI SÁV (6 ÁLLOMÁS)                                            -->
+    <!-- =================================================================== -->
+    <div id="progress-bar" class="progress-tracker hidden">
+      <div class="step-pill" id="step-pill-1">1. Előzmények</div>
+      <div class="step-pill" id="step-pill-2">2. Szövetségek</div>
+      <div class="step-pill" id="step-pill-3">3. Frontvonalak</div>
+      <div class="step-pill" id="step-pill-4">4. Új fegyverek</div>
+      <div class="step-pill" id="step-pill-5">5. Lövészárkok</div>
+      <div class="step-pill" id="step-pill-6">6. Hátország</div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- AKTÍV ÁLLOMÁS KONTÉNER                                              -->
+    <!-- =================================================================== -->
+    <section id="station-container" class="card hidden"></section>
+
+    <!-- =================================================================== -->
+    <!-- GYŐZELMI KÉPERNYŐ + LETÖLTHETŐ OKLEVÉL                              -->
+    <!-- =================================================================== -->
+    <section id="victory-section" class="card hidden">
+      <span class="badge-tag" style="background: rgba(16, 185, 129, 0.2); color: #6ee7b7; border-color: #10b981;">
+        🎉 Küldetés teljesítve!
+      </span>
+      <h2 class="station-title">Gratulálunk, sikeresen kijutottatok az archívumból!</h2>
+      <p class="station-subtitle">
+        Mind a 6 biztonsági zárat feltörtétek, és megmentettétek a Béke-archívum iratait. Töltsétek le az alábbi oklevelet, és mutassátok be a tanárotoknak!
+      </p>
+
+      <div class="cert-preview-wrap">
+        <canvas id="cert-canvas" width="1200" height="848"></canvas>
+      </div>
+
+      <div class="victory-actions">
+        <button class="btn btn-primary" onclick="downloadCertificate()">
+          📥 Oklevél letöltése (PNG kép)
+        </button>
+        <button class="btn btn-check" style="margin-top: 0;" onclick="printCertificate()">
+          🖨️ Oklevél nyomtatása / PDF mentés
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- IDŐTÚLLÉPÉS FIGYELMEZTETŐ ABLAK -->
+  <div id="timeout-modal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="big-emoji">⏰</div>
+      <h3>Lejárt az 5 perc ezen az állomáson!</h3>
+      <p>
+        A páncélterem biztonsági mechanizmusa visszazárta ezt az ajtót. Ne aggódjatok, a korábban megszerzett zárak nyitva maradtak – csak <strong>ezt az állomást kell elölről kezdenetek</strong>!
+      </p>
+      <button class="btn btn-primary" onclick="restartCurrentStation()">
+        🔄 Állomás újrakezdése (05:00)
+      </button>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // ÁLLAPOTVÁLTOZÓK
+    // =========================================================================
+    let player1 = "";
+    let player2 = "";
+    let currentStation = 1; // 1..6
+    let timerSeconds = 300;
+    let timerInterval = null;
+    let totalSecondsSpent = 0;
+    let totalTimerInterval = null;
+
+    // =========================================================================
+    // A 6 ÁLLOMÁS ADATAI ÉS LOGIKÁJA
+    // =========================================================================
+    const STATIONS = {
+      1: {
+        badge: "1. Állomás · Párosító feladat",
+        title: "A puskaporos hordó szikrái",
+        subtitle: "Párosítsd a háború előzményeihez kapcsolódó fogalmakat a helyes meghatározásukkal!",
+        story: "Az első páncélajtó réztábláján öt régi újságkivágás hever szétszórva 1914 előttről. A zár csak akkor adja ki a betűkulcsokat, ha minden fogalomhoz a pontos leírását kapcsoljátok.",
+        archiveText: "A 20. század elején a nagyhatalmak gyarmatokért és piacokért versengtek (imperializmus), ami Észak-Afrikában két marokkói válsághoz (1905, 1911) is vezetett. Közben a soknemzetiségű birodalmakat a függetlenségre törekvő nacionalista mozgalmak feszítették szét. Délkelet-Európát – a „balkáni puskaporos hordót” – az 1912–1913-as Balkán-háborúk is megrázták.",
+        type: "matching",
+        items: [
+          {
+            id: "m1",
+            term: "Imperializmus",
+            letter: "U",
+            correct: "A nagyhatalmak gyarmatszerző és világhatalmi versengése újabb területekért és piacokért."
+          },
+          {
+            id: "m2",
+            term: "Nacionalista mozgalmak",
+            letter: "K",
+            correct: "Az egyes népek önálló nemzetállamra és függetlenségre irányuló törekvései."
+          },
+          {
+            id: "m3",
+            term: "Marokkói válságok",
+            letter: "S",
+            correct: "Németország és Franciaország éles gyarmati összetűzései Észak-Afrikában (1905, 1911)."
+          },
+          {
+            id: "m4",
+            term: "Balkáni puskaporos hordó",
+            letter: "A",
+            correct: "Délkelet-Európa gúnyneve, ahol a nagyhatalmak és kis államok ellentétei bármikor háborút robbanthattak ki."
+          },
+          {
+            id: "m5",
+            term: "Balkán-háborúk (1912–1913)",
+            letter: "P",
+            correct: "Két helyi háború, amelyekben a balkáni államok előbb az Oszmán Birodalom, majd egymás ellen harcoltak."
+          }
+        ],
+        options: [
+          "A nagyhatalmak gyarmatszerző és világhatalmi versengése újabb területekért és piacokért.",
+          "Az egyes népek önálló nemzetállamra és függetlenségre irányuló törekvései.",
+          "Németország és Franciaország éles gyarmati összetűzései Észak-Afrikában (1905, 1911).",
+          "Délkelet-Európa gúnyneve, ahol a nagyhatalmak és kis államok ellentétei bármikor háborút robbanthattak ki.",
+          "Két helyi háború, amelyekben a balkáni államok előbb az Oszmán Birodalom, majd egymás ellen harcoltak."
+        ],
+        cipherTitle: "🔐 Titkos kódfejtő kulcs: Anagramma!",
+        cipherText: "A helyes párosítások kiadták a zár 5 összekevert betűjét. Rendezd át a betűket úgy, hogy egy olyan 5 betűs fegyver nevét kapd, amelynek poráról a Balkánt is elnevezték!",
+        clueTokens: ["U", "K", "S", "A", "P"],
+        validCodes: ["PUSKA"]
+      },
+
+      2: {
+        badge: "2. Állomás · Csoportosító feladat",
+        title: "Titkos szövetségi paktumok",
+        subtitle: "Sorold be az alábbi 6 európai nagyhatalmat abba a szövetségi rendszerbe, amelyiknek 1914 nyarán a tagja volt!",
+        story: "A második terem falán két hatalmas térkép függ: az egyiken a Hármas szövetség, a másikon az Antant pecsétje látható. Minden országhoz tartozik egy titkos iratszám is.",
+        archiveText: "1882-ben Németország, az Osztrák–Magyar Monarchia és Olaszország létrehozta a Hármas szövetséget (a háborúban: központi hatalmak, bár Olaszország 1914-ben kimaradt, majd 1915-ben átállt). Velük szemben 1907-re alakult ki a Hármas antant Nagy-Britannia, Franciaország és az Orosz Birodalom összefogásával.",
+        type: "grouping",
+        items: [
+          { id: "g1", name: "Német Császárság", codeNum: "7", correct: "Hármas szövetség" },
+          { id: "g2", name: "Nagy-Britannia", codeNum: "4", correct: "Antant" },
+          { id: "g3", name: "Osztrák–Magyar Monarchia", codeNum: "1", correct: "Hármas szövetség" },
+          { id: "g4", name: "Franciaország", codeNum: "9", correct: "Antant" },
+          { id: "g5", name: "Orosz Birodalom", codeNum: "2", correct: "Antant" },
+          { id: "g6", name: "Olaszország (1882-es alapítóként)", codeNum: "8", correct: "Hármas szövetség" }
+        ],
+        groups: ["Hármas szövetség", "Antant"],
+        cipherTitle: "🔐 Titkos kódfejtő kulcs: Számkód-szabály!",
+        cipherText: "Megszerezted az országok titkos iratszámait! Képezz egy 4 jegyű kódot úgy, hogy először az ANTANT három országának számát írod le NÖVEKVŐ sorrendben, majd utána írod a HÁRMAS SZÖVETSÉG legkisebb számát!",
+        clueTokens: ["Antant: 4, 9, 2", "Hármas szövetség: 7, 1, 8"],
+        validCodes: ["2491"]
+      },
+
+      3: {
+        badge: "3. Állomás · Időrendi sorba rendező",
+        title: "Villámháborúból állóháború",
+        subtitle: "Állítsd helyes időrendi sorrendbe (1-től 5-ig) a háború első évének hadieseményeit!",
+        story: "A harmadik páncélajtó előtt egy haditudósító szétszóródott táviratai hevernek. Rakjátok őket időrendbe az 1. lépéstől az 5. lépésig, hogy összeálljon a titkos kulcsszó!",
+        archiveText: "A német hadvezetés a Schlieffen-terv alapján hat hét alatt akarta legyőzni Franciaországot. A semleges Belgiumon át Párizs felé törtek, de 1914 szeptemberében a Marne folyónál a francia és brit seregek megállították őket. A katonák beásták magukat (állóháború), 1915-ben pedig Olaszország hadba lépésével megnyílt az olasz front is.",
+        type: "ordering",
+        items: [
+          {
+            id: "o1",
+            letter: "R",
+            text: "1914 szeptemberében a Marne folyónál az egyesült francia és brit seregek megállítják a német előrenyomulást.",
+            correctOrder: "3"
+          },
+          {
+            id: "o2",
+            letter: "M",
+            text: "A német hadvezetés kidolgozza a Schlieffen-tervet, hogy hat hét alatt legyőzze Franciaországot.",
+            correctOrder: "1"
+          },
+          {
+            id: "o3",
+            letter: "E",
+            text: "1915-ben Olaszország hadba lép az antant oldalán, így megnyílik a magashegyi olasz front is.",
+            correctOrder: "5"
+          },
+          {
+            id: "o4",
+            letter: "A",
+            text: "A német csapatok a semleges Belgiumon keresztül törnek előre Párizs felé.",
+            correctOrder: "2"
+          },
+          {
+            id: "o5",
+            letter: "N",
+            text: "A kimerült katonák beássák magukat a földbe, és a nyugati fronton kialakul az állóháború.",
+            correctOrder: "4"
+          }
+        ],
+        cipherTitle: "🔐 Titkos kódfejtő kulcs: Sorrendi betűkód!",
+        cipherText: "Olvasd össze az események előtt álló betűjeleket az 1-től 5-ig tartó helyes időrendi sorrendben! Annak a folyónak a nevét kapod meg, ahol megállították a német villámháborút.",
+        clueTokens: ["1. esemény betűje", "2. esemény betűje", "3. esemény betűje", "4. esemény betűje", "5. esemény betűje"],
+        validCodes: ["MARNE"]
+      },
+
+      4: {
+        badge: "4. Állomás · Feleletválasztós teszt",
+        title: "A „gépek háborújának” új fegyverei",
+        subtitle: "Válaszd ki mind a négy kérdésnél az egyetlen helyes választ!",
+        story: "A negyedik terem egy titkos haditechnikai raktár. A páncélszekrény kombinációja a helyes válaszok betűjeleiben rejtőzik.",
+        archiveText: "Az első világháborúban a lovassági rohamok hatástalanná váltak a géppuska és a szögesdrót miatt. A britek 1916-ban vetették be az első tankokat. A levegőben vadászrepülők és hidrogénnel töltött német Zeppelinek, a tengeren pedig az utánpótlást támadó német tengeralattjárók (U-bootok) harcoltak. Megjelent a klór- és mustárgáz, valamint a gázálarc is.",
+        type: "mcq",
+        questions: [
+          {
+            id: "q1",
+            question: "1. Melyik ország hadserege és melyik évben vetette be először a tankokat?",
+            options: [
+              { key: "A", text: "A) Németország, 1914-ben" },
+              { key: "B", text: "B) Nagy-Britannia (a britek), 1916-ban" },
+              { key: "C", text: "C) Franciaország, 1915-ben" },
+              { key: "D", text: "D) Oroszország, 1917-ben" }
+            ],
+            correct: "B"
+          },
+          {
+            id: "q2",
+            question: "2. Milyen gázzal töltötték meg a hatalmas német léghajókat, a Zeppelineket?",
+            options: [
+              { key: "A", text: "A) Hidrogénnel" },
+              { key: "B", text: "B) Héliummal" },
+              { key: "C", text: "C) Klórgázzal" },
+              { key: "D", text: "D) Oxigénnel" }
+            ],
+            correct: "A"
+          },
+          {
+            id: "q3",
+            question: "3. Mi volt a német tengeralattjárók (U-bootok) fő célja a kereskedelmi hajók ellen?",
+            options: [
+              { key: "A", text: "A) Új gyarmatok felfedezése" },
+              { key: "B", text: "B) A halászhajók kísérete" },
+              { key: "C", text: "C) Az ellenség élelmiszer- és fegyverutánpótlásának megbénítása" },
+              { key: "D", text: "D) A békeküldöttek szállítása" }
+            ],
+            correct: "C"
+          },
+          {
+            id: "q4",
+            question: "4. Melyik két harci gázt említi a tananyag a legrettegettebb újítások között?",
+            options: [
+              { key: "A", text: "A) Szén-monoxid és ammónia" },
+              { key: "B", text: "B) Nitrogén és metán" },
+              { key: "C", text: "C) Ózon és propán" },
+              { key: "D", text: "D) Klór- és mustárgáz" }
+            ],
+            correct: "D"
+          }
+        ],
+        cipherTitle: "🔐 Titkos kódfejtő kulcs: Fordított válaszsorrend!",
+        cipherText: "Megvannak a helyes válaszbetűk! A zár kinyitásához írd be a négy helyes válasz betűjelét FORDÍTOTT SORRENDBEN (a 4. kérdés válaszától visszafelé az 1. kérdés válaszáig)!",
+        clueTokens: ["4. válasz betűje", "3. válasz betűje", "2. válasz betűje", "1. válasz betűje"],
+        validCodes: ["DCAB"]
+      },
+
+      5: {
+        badge: "5. Állomás · Hibakereső ellenőrzés",
+        title: "Mindennapok a frontokon",
+        subtitle: "Ellenőrizd a tábori jelentés 6 állítását! Jelöld meg, melyik IGAZ és melyik HAMIS!",
+        story: "Az ötödik teremben egy tábori cenzor asztalánál találtok egy jelentést a lövészárkok életéről. Valaki 3 hamis állítást csempészett bele! Szűrjétek ki őket, hogy megkapjátok a három titkos számjegyet.",
+        archiveText: "A katonák több méter mély, cikkcakkban ásott lövészárkokban éltek. Esőben sár, télen fagyás kínozta őket; a tetvek tífuszt terjesztettek. Konzervet és kemény kétszersültet ettek, a tiszta ivóvíz ritka volt. Az állandó ágyúzás zaja kimerítette őket, de a tábori posta erőt adott. 1914 karácsonyán spontán fegyverszünetre is sor került.",
+        type: "truefalse",
+        statements: [
+          {
+            id: "tf1",
+            text: "1. „A lövészárkokat teljesen nyílegyenesre ásták ki, hogy a katonák könnyebben átláthassák a terepet.”",
+            correct: "HAMIS",
+            digit: "3"
+          },
+          {
+            id: "tf2",
+            text: "2. „Esőzéskor a talaj bokáig érő sártengerré vált, télen pedig fagyási sérülések kínozták a katonákat.”",
+            correct: "IGAZ",
+            digit: null
+          },
+          {
+            id: "tf3",
+            text: "3. „A ruhákba fészkelő tetvek veszélyes fertőző betegségeket, például tífuszt terjesztettek.”",
+            correct: "IGAZ",
+            digit: null
+          },
+          {
+            id: "tf4",
+            text: "4. „A katonák mindennap friss meleg ételt kaptak, és bőségesen állt rendelkezésre tiszta ivóvíz.”",
+            correct: "HAMIS",
+            digit: "8"
+          },
+          {
+            id: "tf5",
+            text: "5. „1914 karácsonyán a nyugati front egyes szakaszain a német és brit katonák spontán fegyverszünetet kötöttek.”",
+            correct: "IGAZ",
+            digit: null
+          },
+          {
+            id: "tf6",
+            text: "6. „A fronton teljes csend uralkodott, mert a tüzérségi ágyúzást éjszakára mindig betiltották.”",
+            correct: "HAMIS",
+            digit: "5"
+          }
+        ],
+        cipherTitle: "🔐 Titkos kódfejtő kulcs: Csökkenő számkód!",
+        cipherText: "A 3 HAMIS állítás leleplezésével előbukkant a három titkos számjegy: 3, 8 és 5. Írd le ezt a három számjegyet CSÖKKENŐ sorrendben, majd írd a legvégére a hamis állítások darabszámát (3)!",
+        clueTokens: ["Hamis számjegyek: 3, 8, 5", "Hamis állítások száma: 3"],
+        validCodes: ["8533"]
+      },
+
+      6: {
+        badge: "6. Állomás · Hiányos szövegkiegészítő",
+        title: "Élet a hátországban",
+        subtitle: "Pótold a hátország mindennapjairól szóló jelentés hiányzó kulcsszavait!",
+        story: "Elértetek az utolsó, hatodik páncélajtóhoz! Ez a zár a hátország kitartásának állít emléket. Ha minden hiányzó szót helyesen illesztetek be, összeáll a végső szabadulókód!",
+        archiveText: "A bevonult férfiak helyét a gyárakban és földeken a nők, az idősek és a fiatalok vették át. Az áruhiány miatt az állam bevezette a jegyrendszert. A valódi kávét pörkölt árpából készült pótkávé, a búzakenyeret kukoricalisztből sütött kenyér pótolta. A városiak ékszerekért és ruhákért cseréltek élelmet vidéken, a háború végére pedig az éhezés miatt sztrájkok törtek ki, és mindenki békét követelt.",
+        type: "cloze",
+        sentences: [
+          {
+            id: "c1",
+            before: "1. Mivel a férfiak többsége bevonult katonának, a gyárakban és a földeken a",
+            after: "vették át a helyüket.",
+            options: ["nők, az idősek és a fiatalok", "külföldi diplomaták", "hadifoglyok"],
+            correct: "nők, az idősek és a fiatalok",
+            letter: "B"
+          },
+          {
+            id: "c2",
+            before: "2. A szűkös készletek igazságosabb elosztására az állam bevezette a",
+            after: ", amellyel meghatározott mennyiségű élelmiszert lehetett venni.",
+            options: ["szabad kereskedelmet", "jegyrendszert", "aranypénzt"],
+            correct: "jegyrendszert",
+            letter: "É"
+          },
+          {
+            id: "c3",
+            before: "3. A boltokban a valódi kávét pörkölt árpából készült",
+            after: "helyettesítette.",
+            options: ["kakaó", "gyógytea", "pótkávé"],
+            correct: "pótkávé",
+            letter: "K"
+          },
+          {
+            id: "c4",
+            before: "4. A városiak vidékre utaztak, hogy ruháért, bútorért vagy családi",
+            after: "cserébe szalonnát, tojást és lisztet szerezzenek.",
+            options: ["ékszerekért", "játékokért", "könyvekért"],
+            correct: "ékszerekért",
+            letter: "E"
+          },
+          {
+            id: "c5",
+            before: "5. A háború elhúzódásával az éhezés és a gyászhírek miatt",
+            after: "törtek ki, és a lakosság egyre hangosabban követelte a háború végét.",
+            options: ["ünnepségek", "sztrájkok", "sportversenyek"],
+            correct: "sztrájkok",
+            letter: "1918"
+          }
+        ],
+        cipherTitle: "🔐 Utolsó kódfejtő kulcs: A kijárat jelszava!",
+        cipherText: "Az első 4 kérdés kiadta annak a 4 betűs szónak a betűit (B, É, K, E), amit a kimerült hátország követelt, az 5. kérdés pedig a világháború lezárásának évszámát (1918). Írd össze a szót és az évszámot egybe (szóköz nélkül)!",
+        clueTokens: ["B", "É", "K", "E", "+", "1918"],
+        validCodes: ["BEKE1918", "BÉKE1918"]
+      }
+    };
+
+    // =========================================================================
+    // JÁTÉK INDÍTÁSA ÉS IDŐZÍTŐK
+    // =========================================================================
+    function startEscapeRoom() {
+      const p1 = document.getElementById("player1-name").value.trim();
+      const p2 = document.getElementById("player2-name").value.trim();
+      const errEl = document.getElementById("intro-error");
+
+      if (!p1 || !p2) {
+        errEl.classList.remove("hidden");
+        return;
+      }
+
+      errEl.classList.add("hidden");
+      player1 = p1;
+      player2 = p2;
+
+      document.getElementById("hud-names").textContent = `${player1} & ${player2}`;
+      document.getElementById("game-hud").classList.remove("hidden");
+      document.getElementById("intro-section").classList.add("hidden");
+      document.getElementById("progress-bar").classList.remove("hidden");
+      document.getElementById("station-container").classList.remove("hidden");
+
+      // Összesített eltelt idő mérése az oklevélhez
+      totalTimerInterval = setInterval(() => {
+        totalSecondsSpent++;
+      }, 1000);
+
+      loadStation(1);
+    }
+
+    function startStationTimer() {
+      clearInterval(timerInterval);
+      timerSeconds = 300; // 5 perc = 300 másodperc
+      updateTimerUI();
+
+      timerInterval = setInterval(() => {
+        timerSeconds--;
+        updateTimerUI();
+
+        if (timerSeconds <= 0) {
+          clearInterval(timerInterval);
+          document.getElementById("timeout-modal").classList.remove("hidden");
+        }
+      }, 1000);
+    }
+
+    function updateTimerUI() {
+      const mins = Math.floor(Math.max(0, timerSeconds) / 60);
+      const secs = Math.max(0, timerSeconds) % 60;
+      const formatted = `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+      document.getElementById("timer-display").textContent = formatted;
+
+      const pill = document.getElementById("timer-pill");
+      pill.classList.remove("warning", "danger");
+      if (timerSeconds <= 30) {
+        pill.classList.add("danger");
+      } else if (timerSeconds <= 60) {
+        pill.classList.add("warning");
+      }
+    }
+
+    function restartCurrentStation() {
+      document.getElementById("timeout-modal").classList.add("hidden");
+      loadStation(currentStation);
+    }
+
+    function updateProgressBar() {
+      for (let i = 1; i <= 6; i++) {
+        const pill = document.getElementById(`step-pill-${i}`);
+        pill.classList.remove("active", "done");
+        if (i < currentStation) {
+          pill.classList.add("done");
+          pill.innerHTML = `✅ ${i}. Kész`;
+        } else if (i === currentStation) {
+          pill.classList.add("active");
+          pill.innerHTML = `🔓 ${i}. Aktív`;
+        } else {
+          pill.innerHTML = `🔒 ${i}. Zárva`;
+        }
+      }
+    }
+
+    // =========================================================================
+    // ÁLLOMÁS MEGJELENÍTÉSE
+    // =========================================================================
+    function loadStation(num) {
+      currentStation = num;
+      updateProgressBar();
+      startStationTimer();
+
+      const st = STATIONS[num];
+      const container = document.getElementById("station-container");
+
+      let taskHtml = "";
+
+      if (st.type === "matching") {
+        const shuffledOptions = [...st.options].sort(() => Math.random() - 0.5);
+        taskHtml = st.items.map((item, idx) => `
+          <div class="task-item">
+            <div class="task-item-header">
+              <span>${idx + 1}. <strong>${item.term}</strong></span>
+              <span class="key-pill hidden" id="key-badge-${item.id}">Kulcsbetű: ${item.letter}</span>
+            </div>
+            <select id="ans-${item.id}">
+              <option value="">-- Válaszd ki a megfelelő leírást! --</option>
+              ${shuffledOptions.map(opt => `<option value="${escapeHtml(opt)}">${escapeHtml(opt)}</option>`).join("")}
+            </select>
+          </div>
+        `).join("");
+      } else if (st.type === "grouping") {
+        taskHtml = st.items.map((item, idx) => `
+          <div class="task-item">
+            <div class="task-item-header">
+              <span>${idx + 1}. <strong>${item.name}</strong></span>
+              <span class="key-pill hidden" id="key-badge-${item.id}">Iratszám: ${item.codeNum}</span>
+            </div>
+            <select id="ans-${item.id}">
+              <option value="">-- Melyik szövetséghez tartozott? --</option>
+              ${st.groups.map(grp => `<option value="${grp}">${grp}</option>`).join("")}
+            </select>
+          </div>
+        `).join("");
+      } else if (st.type === "ordering") {
+        taskHtml = st.items.map((item) => `
+          <div class="task-item">
+            <div class="task-item-header">
+              <span><strong style="color: var(--gold-light);">[${item.letter}]</strong> ${item.text}</span>
+            </div>
+            <select id="ans-${item.id}">
+              <option value="">-- Hányadik lépés volt időrendben? --</option>
+              <option value="1">1. lépés (legkorábbi)</option>
+              <option value="2">2. lépés</option>
+              <option value="3">3. lépés</option>
+              <option value="4">4. lépés</option>
+              <option value="5">5. lépés (legkésőbbi)</option>
+            </select>
+          </div>
+        `).join("");
+      } else if (st.type === "mcq") {
+        taskHtml = st.questions.map((q) => `
+          <div class="task-item">
+            <div class="task-item-header">
+              <span>${q.question}</span>
+            </div>
+            <div class="radio-group">
+              ${q.options.map(opt => `
+                <label class="radio-option">
+                  <input type="radio" name="ans-${q.id}" value="${opt.key}" />
+                  <span>${opt.text}</span>
+                </label>
+              `).join("")}
+            </div>
+          </div>
+        `).join("");
+      } else if (st.type === "truefalse") {
+        taskHtml = st.statements.map((stmt) => `
+          <div class="task-item">
+            <div class="task-item-header">
+              <span>${stmt.text}</span>
+              ${stmt.digit ? `<span class="key-pill hidden" id="key-badge-${stmt.id}">Hamis számjegy: ${stmt.digit}</span>` : ""}
+            </div>
+            <select id="ans-${stmt.id}">
+              <option value="">-- Igaz vagy hamis az állítás? --</option>
+              <option value="IGAZ">IGAZ állítás</option>
+              <option value="HAMIS">HAMIS (hibás) állítás</option>
+            </select>
+          </div>
+        `).join("");
+      } else if (st.type === "cloze") {
+        taskHtml = st.sentences.map((s) => `
+          <div class="task-item">
+            <div class="task-item-header">
+              <span>
+                ${s.before}
+                <select id="ans-${s.id}" style="display:inline-block; width:auto; min-width:210px; margin: 4px 6px; padding: 7px 10px;">
+                  <option value="">-- válassz --</option>
+                  ${s.options.map(o => `<option value="${escapeHtml(o)}">${escapeHtml(o)}</option>`).join("")}
+                </select>
+                ${s.after}
+              </span>
+              <span class="key-pill hidden" id="key-badge-${s.id}">Kulcs: ${s.letter}</span>
+            </div>
+          </div>
+        `).join("");
+      }
+
+      container.innerHTML = `
+        <span class="badge-tag">${st.badge}</span>
+        <h2 class="station-title">${st.title}</h2>
+        <p class="station-subtitle">${st.subtitle}</p>
+
+        <div class="story-box">
+          <h3>🧭 Nyomozói helyszín</h3>
+          <p>${st.story}</p>
+        </div>
+
+        <details class="archive-note">
+          <summary>📂 Archívumi emlékeztető megnyitása (ha elakadnátok)</summary>
+          <p>${st.archiveText}</p>
+        </details>
+
+        <div id="task-list">
+          ${taskHtml}
+        </div>
+
+        <button class="btn btn-check" onclick="checkStationAnswers()">
+          🔍 Feladat ellenőrzése és a kódkulcs felfedése
+        </button>
+
+        <div id="station-feedback" class="feedback-msg feedback-error hidden"></div>
+
+        <!-- KÓDFEJTŐ ÉS ZÁRNYITÓ DOBOZ (CSAK SIKERES FELADATMEGOLDÁS UTÁN JELENIK MEG) -->
+        <div id="cipher-panel" class="cipher-box hidden">
+          <h4>${st.cipherTitle}</h4>
+          <p style="font-size: 0.94rem; color: #e2f8f0;">${st.cipherText}</p>
+
+          <div class="clue-tokens">
+            ${st.clueTokens.map(tok => `<span class="clue-token">${tok}</span>`).join("")}
+          </div>
+
+          <label class="field-label" for="lock-code-input" style="margin-top: 10px;">
+            Írd be a megfejtett kódot a páncélzár kinyitásához:
+          </label>
+          <div class="lock-row">
+            <input type="text" id="lock-code-input" placeholder="KÓD BEÍRÁSA..."
+              onkeydown="if(event.key==='Enter') submitLockCode()" />
+            <button class="btn btn-unlock" onclick="submitLockCode()">
+              🔓 Zár kinyitása
+            </button>
+          </div>
+          <div id="lock-feedback" class="feedback-msg feedback-error hidden"></div>
+        </div>
+      `;
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    // =========================================================================
+    // FELADAT ELLENŐRZÉSE (1. LÉPÉS)
+    // =========================================================================
+    function checkStationAnswers() {
+      const st = STATIONS[currentStation];
+      const fb = document.getElementById("station-feedback");
+      let total = 0;
+      let correctCount = 0;
+      let unanswered = false;
+
+      if (st.type === "matching" || st.type === "grouping" || st.type === "cloze") {
+        const list = st.items || st.sentences;
+        total = list.length;
+        list.forEach(item => {
+          const val = document.getElementById(`ans-${item.id}`).value;
+          if (!val) unanswered = true;
+          if (val === item.correct) correctCount++;
+        });
+      } else if (st.type === "ordering") {
+        total = st.items.length;
+        st.items.forEach(item => {
+          const val = document.getElementById(`ans-${item.id}`).value;
+          if (!val) unanswered = true;
+          if (val === item.correctOrder) correctCount++;
+        });
+      } else if (st.type === "mcq") {
+        total = st.questions.length;
+        st.questions.forEach(q => {
+          const checked = document.querySelector(`input[name="ans-${q.id}"]:checked`);
+          if (!checked) unanswered = true;
+          if (checked && checked.value === q.correct) correctCount++;
+        });
+      } else if (st.type === "truefalse") {
+        total = st.statements.length;
+        st.statements.forEach(stmt => {
+          const val = document.getElementById(`ans-${stmt.id}`).value;
+          if (!val) unanswered = true;
+          if (val === stmt.correct) correctCount++;
+        });
+      }
+
+      if (unanswered) {
+        fb.textContent = "⚠️ Még nem válaszoltatok minden kérdésre! Töltsétek ki az összes mezőt!";
+        fb.classList.remove("hidden");
+        return;
+      }
+
+      if (correctCount < total) {
+        fb.textContent = `❌ Még nem teljesen pontos: ${total} válaszból ${correctCount} helyes. Nézzétek át újra az archívumi emlékeztetőt, és javítsátok a hibás elemet!`;
+        fb.classList.remove("hidden");
+        return;
+      }
+
+      // MINDEN HELYES! Megjelenik a titkos kódfejtő kulcs panel
+      fb.classList.add("hidden");
+
+      // Kártyákon lévő kis kulcsjelvények felfedése
+      const itemsWithBadges = st.items || st.statements || st.sentences || [];
+      itemsWithBadges.forEach(it => {
+        const badge = document.getElementById(`key-badge-${it.id}`);
+        if (badge) badge.classList.remove("hidden");
+      });
+
+      const cipherPanel = document.getElementById("cipher-panel");
+      cipherPanel.classList.remove("hidden");
+      cipherPanel.scrollIntoView({ behavior: "smooth", block: "center" });
+      document.getElementById("lock-code-input").focus();
+    }
+
+    // =========================================================================
+    // KÓD ELLENŐRZÉSE ÉS TOVÁBBJUTÁS (2. LÉPÉS)
+    // =========================================================================
+    function submitLockCode() {
+      const st = STATIONS[currentStation];
+      const rawInput = document.getElementById("lock-code-input").value.trim().toUpperCase().replace(/\s+/g, "");
+      const lockFb = document.getElementById("lock-feedback");
+
+      if (!rawInput) {
+        lockFb.textContent = "⚠️ Írjátok be a megfejtett kódot a mezőbe!";
+        lockFb.classList.remove("hidden");
+        return;
+      }
+
+      if (!st.validCodes.includes(rawInput)) {
+        lockFb.textContent = "🔒 Hibás zárkód! Olvassátok el újra figyelmesen a kódfejtő szabályt a zöld dobozban!";
+        lockFb.classList.remove("hidden");
+        return;
+      }
+
+      // SIKERES KÓD!
+      lockFb.classList.add("hidden");
+      clearInterval(timerInterval);
+
+      if (currentStation < 6) {
+        loadStation(currentStation + 1);
+      } else {
+        finishEscapeRoom();
+      }
+    }
+
+    // =========================================================================
+    // SZABADULÓSZOBÁBÓL VALÓ KIJUTÁS ÉS OKLEVÉL GENERÁLÁSA
+    // =========================================================================
+    function finishEscapeRoom() {
+      clearInterval(timerInterval);
+      clearInterval(totalTimerInterval);
+
+      for (let i = 1; i <= 6; i++) {
+        const pill = document.getElementById(`step-pill-${i}`);
+        pill.classList.remove("active");
+        pill.classList.add("done");
+        pill.innerHTML = `✅ ${i}. Kész`;
+      }
+
+      document.getElementById("timer-pill").classList.add("hidden");
+      document.getElementById("station-container").classList.add("hidden");
+      document.getElementById("victory-section").classList.remove("hidden");
+
+      renderCertificateCanvas();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderCertificateCanvas() {
+      const canvas = document.getElementById("cert-canvas");
+      const ctx = canvas.getContext("2d");
+      const W = canvas.width;
+      const H = canvas.height;
+
+      // Háttér (pergamen hatás)
+      const grad = ctx.createLinearGradient(0, 0, W, H);
+      grad.addColorStop(0, "#fdf8ec");
+      grad.addColorStop(1, "#f4e8ce");
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, W, H);
+
+      // Díszes külső és belső keret
+      ctx.strokeStyle = "#8a5a19";
+      ctx.lineWidth = 10;
+      ctx.strokeRect(32, 32, W - 64, H - 64);
+
+      ctx.strokeStyle = "#c8963e";
+      ctx.lineWidth = 3;
+      ctx.strokeRect(48, 48, W - 96, H - 96);
+
+      // Sarokdíszek
+      const corners = [
+        [48, 48], [W - 48, 48], [48, H - 48], [W - 48, H - 48]
+      ];
+      ctx.fillStyle = "#8a5a19";
+      corners.forEach(([cx, cy]) => {
+        ctx.beginPath();
+        ctx.arc(cx, cy, 10, 0, Math.PI * 2);
+        ctx.fill();
+      });
+
+      // Fejléc szövegek
+      ctx.textAlign = "center";
+      ctx.fillStyle = "#7c4d12";
+      ctx.font = "bold 24px Georgia, serif";
+      ctx.fillText("TÖRTÉNELMI NYOMOZÓI KÜLDETÉS · I. VILÁGHÁBORÚ", W / 2, 125);
+
+      ctx.fillStyle = "#2b1d0e";
+      ctx.font = "bold 66px Georgia, serif";
+      ctx.fillText("OKLEVÉL", W / 2, 205);
+
+      // Díszvonal
+      ctx.strokeStyle = "#c8963e";
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(320, 232);
+      ctx.lineTo(W - 320, 232);
+      ctx.stroke();
+
+      ctx.fillStyle = "#4a351d";
+      ctx.font = "italic 26px Georgia, serif";
+      ctx.fillText("Ezzel igazoljuk, hogy a kiváló nyomozópáros:", W / 2, 290);
+
+      // Csapattagok nevei
+      ctx.fillStyle = "#163a2a";
+      ctx.font = "bold 46px Georgia, serif";
+      ctx.fillText(`${player1}  &  ${player2}`, W / 2, 365);
+
+      // Vonal a név alatt
+      ctx.strokeStyle = "#8a5a19";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(230, 388);
+      ctx.lineTo(W - 230, 388);
+      ctx.stroke();
+
+      // Teljesítés leírása
+      ctx.fillStyle = "#2b1d0e";
+      ctx.font = "25px Georgia, serif";
+      ctx.fillText("sikeresen teljesítette „A Titkos Béke-archívum Rejtélye”", W / 2, 450);
+      ctx.fillText("című első világháborús szabadulószobát, és feltörte mind a 6 biztonsági zárat!", W / 2, 490);
+
+      // Teljesített állomások listája
+      ctx.fillStyle = "#5c4224";
+      ctx.font = "bold 19px 'Segoe UI', sans-serif";
+      ctx.fillText("✓ Háborús előzmények   ✓ Szövetségi rendszerek   ✓ Villámháborúból állóháború", W / 2, 555);
+      ctx.fillText("✓ Technikai újítások   ✓ Mindennapok a frontokon   ✓ Élet a hátországban", W / 2, 588);
+
+      // Pecsét jobb alul
+      const sealX = W - 210;
+      const sealY = H - 155;
+      ctx.fillStyle = "rgba(16, 120, 80, 0.14)";
+      ctx.beginPath();
+      ctx.arc(sealX, sealY, 68, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = "#0f6b47";
+      ctx.lineWidth = 4;
+      ctx.stroke();
+
+      ctx.fillStyle = "#0f6b47";
+      ctx.font = "bold 17px 'Segoe UI', sans-serif";
+      ctx.fillText("ARCHÍVUM", sealX, sealY - 12);
+      ctx.fillText("FELOLDVA", sealX, sealY + 12);
+      ctx.font = "bold 14px 'Segoe UI', sans-serif";
+      ctx.fillText("6 / 6 ZÁR", sealX, sealY + 34);
+
+      // Dátum és összesített idő bal alul
+      const now = new Date();
+      const dateStr = now.toLocaleDateString("hu-HU", {
+        year: "numeric",
+        month: "long",
+        day: "numeric"
+      });
+      const totalMins = Math.floor(totalSecondsSpent / 60);
+      const totalSecs = totalSecondsSpent % 60;
+      const timeStr = `${totalMins} perc ${totalSecs} másodperc`;
+
+      ctx.textAlign = "left";
+      ctx.fillStyle = "#4a351d";
+      ctx.font = "bold 20px Georgia, serif";
+      ctx.fillText(`Dátum: ${dateStr}`, 95, H - 155);
+      ctx.fillText(`Összesített teljesítési idő: ${timeStr}`, 95, H - 120);
+    }
+
+    function downloadCertificate() {
+      const canvas = document.getElementById("cert-canvas");
+      const link = document.createElement("a");
+      const safeNames = `${player1}_${player2}`.replace(/[^a-zA-Z0-9áéíóöőúüűÁÉÍÓÖŐÚÜŰ_-]/g, "_");
+      link.download = `Oklevel_I_vilaghaboru_${safeNames}.png`;
+      link.href = canvas.toDataURL("image/png");
+      link.click();
+    }
+
+    function printCertificate() {
+      const canvas = document.getElementById("cert-canvas");
+      const dataUrl = canvas.toDataURL("image/png");
+      const win = window.open("", "_blank");
+      win.document.write(`
+        <html>
+          <head><title>Oklevél nyomtatása</title></head>
+          <body style="margin:0; display:flex; justify-content:center; align-items:center; min-height:100vh;">
+            <img src="${dataUrl}" style="max-width:100%; height:auto;" onload="window.print();" />
+          </body>
+        </html>
+      `);
+      win.document.close();
+    }
+  </script>
+</body>
+</html>
