@@ -177,12 +177,17 @@
       width: 100%;
       padding: 12px 14px;
       border-radius: 12px;
-      background: #12101a;
+      background-color: #12101a;
       border: 1.5px solid rgba(230, 184, 92, 0.35);
       color: #ffffff;
       font-size: 0.96rem;
       outline: none;
       transition: border-color 0.2s;
+    }
+    select option {
+      background-color: #1e1b2e;
+      color: #f4f1ea;
+      padding: 8px;
     }
     input[type="text"]:focus, select:focus { border-color: var(--gold); }
     .task-item {
@@ -572,7 +577,7 @@
         Kérlek, mindkét csapattag nevét írjátok be az induláshoz!
       </div>
 
-      <button class="btn btn-primary" onclick="startEscapeRoom()">
+      <button type="button" class="btn btn-primary" onclick="startEscapeRoom()">
         🚀 Belépés az archívumba és az 1. zár indítása →
       </button>
     </section>
@@ -605,10 +610,10 @@
       </div>
 
       <div class="victory-actions">
-        <button class="btn btn-primary" onclick="downloadCertificate()">
+        <button type="button" class="btn btn-primary" onclick="downloadCertificate()">
           📥 Oklevél letöltése (PNG kép)
         </button>
-        <button class="btn btn-check" style="margin-top: 0;" onclick="printCertificate()">
+        <button type="button" class="btn btn-check" style="margin-top: 0;" onclick="printCertificate()">
           🖨️ Oklevél nyomtatása / PDF mentés
         </button>
       </div>
@@ -624,7 +629,7 @@
       <p>
         A páncélterem biztonsági mechanizmusa visszazárta ezt az ajtót. Ne aggódjatok, a korábban megszerzett zárak nyitva maradtak – csak <strong>ezt az állomást kell elölről kezdenetek</strong>!
       </p>
-      <button class="btn btn-primary" onclick="restartCurrentStation()">
+      <button type="button" class="btn btn-primary" onclick="restartCurrentStation()">
         🔄 Állomás újrakezdése (05:00)
       </button>
     </div>
@@ -657,39 +662,39 @@
             id: "m1",
             term: "Imperializmus",
             letter: "U",
-            correct: "A nagyhatalmak gyarmatszerző és világhatalmi versengése újabb területekért és piacokért."
+            correctId: 0
           },
           {
             id: "m2",
             term: "Nacionalista mozgalmak",
             letter: "K",
-            correct: "Az egyes népek önálló nemzetállamra és függetlenségre irányuló törekvései."
+            correctId: 1
           },
           {
             id: "m3",
             term: "Marokkói válságok",
             letter: "S",
-            correct: "Németország és Franciaország éles gyarmati összetűzései Észak-Afrikában (1905, 1911)."
+            correctId: 2
           },
           {
             id: "m4",
             term: "Balkáni puskaporos hordó",
             letter: "A",
-            correct: "Délkelet-Európa gúnyneve, ahol a nagyhatalmak és kis államok ellentétei bármikor háborút robbanthattak ki."
+            correctId: 3
           },
           {
             id: "m5",
             term: "Balkán-háborúk (1912–1913)",
             letter: "P",
-            correct: "Két helyi háború, amelyekben a balkáni államok előbb az Oszmán Birodalom, majd egymás ellen harcoltak."
+            correctId: 4
           }
         ],
         options: [
-          "A nagyhatalmak gyarmatszerző és világhatalmi versengése újabb területekért és piacokért.",
-          "Az egyes népek önálló nemzetállamra és függetlenségre irányuló törekvései.",
-          "Németország és Franciaország éles gyarmati összetűzései Észak-Afrikában (1905, 1911).",
-          "Délkelet-Európa gúnyneve, ahol a nagyhatalmak és kis államok ellentétei bármikor háborút robbanthattak ki.",
-          "Két helyi háború, amelyekben a balkáni államok előbb Olaszország, majd egymás ellen harcoltak."
+          { id: 0, text: "A nagyhatalmak gyarmatszerző és világhatalmi versengése újabb területekért és piacokért." },
+          { id: 1, text: "Az egyes népek önálló nemzetállamra és függetlenségre irányuló törekvései." },
+          { id: 2, text: "Németország és Franciaország éles gyarmati összetűzései Észak-Afrikában (1905, 1911)." },
+          { id: 3, text: "Délkelet-Európa gúnyneve, ahol a nagyhatalmak és kis államok ellentétei bármikor háborút robbanthattak ki." },
+          { id: 4, text: "Két helyi háború, amelyekben a balkáni államok előbb az Oszmán Birodalom, majd egymás ellen harcoltak." }
         ],
         cipherTitle: "🔐 Titkos kódfejtő kulcs: Anagramma!",
         cipherText: "A helyes párosítások kiadták a zár 5 összekevert betűjét. Rendezd át a betűket úgy, hogy egy olyan 5 betűs fegyver nevét kapd, amelynek poráról a Balkánt is elnevezték!",
@@ -1010,7 +1015,7 @@
     }
 
     function escapeHtml(str) {
-      return str
+      return String(str)
         .replace(/&/g, "&amp;")
         .replace(/</g, "&lt;")
         .replace(/>/g, "&gt;")
@@ -1031,12 +1036,12 @@
         taskHtml = st.items.map((item, idx) => `
           <div class="task-item">
             <div class="task-item-header">
-              <span>${idx + 1}. <strong>${item.term}</strong></span>
+              <span>${idx + 1}. <strong>${escapeHtml(item.term)}</strong></span>
               <span class="key-pill hidden" id="key-badge-${item.id}">Kulcsbetű: ${item.letter}</span>
             </div>
             <select id="ans-${item.id}">
               <option value="">-- Válaszd ki a megfelelő leírást! --</option>
-              ${shuffledOptions.map(opt => `<option value="${escapeHtml(opt)}">${escapeHtml(opt)}</option>`).join("")}
+              ${shuffledOptions.map(opt => `<option value="${opt.id}">${escapeHtml(opt.text)}</option>`).join("")}
             </select>
           </div>
         `).join("");
@@ -1045,7 +1050,7 @@
         taskHtml = st.items.map((item, idx) => `
           <div class="task-item">
             <div class="task-item-header">
-              <span>${idx + 1}. <strong>${item.name}</strong></span>
+              <span>${idx + 1}. <strong>${escapeHtml(item.name)}</strong></span>
               <span class="key-pill hidden" id="key-badge-${item.id}">Iratszám: ${item.codeNum}</span>
             </div>
             <div class="alliance-btn-group">
@@ -1071,13 +1076,13 @@
         taskHtml = st.questions.map((q) => `
           <div class="task-item">
             <div class="task-item-header">
-              <span>${q.question}</span>
+              <span>${escapeHtml(q.question)}</span>
             </div>
             <div class="radio-group">
               ${q.options.map(opt => `
                 <label class="radio-option">
                   <input type="radio" name="ans-${q.id}" value="${opt.key}" />
-                  <span>${opt.text}</span>
+                  <span>${escapeHtml(opt.text)}</span>
                 </label>
               `).join("")}
             </div>
@@ -1087,7 +1092,7 @@
         taskHtml = st.statements.map((stmt) => `
           <div class="task-item">
             <div class="task-item-header">
-              <span>${stmt.text}</span>
+              <span>${escapeHtml(stmt.text)}</span>
               ${stmt.digit ? `<span class="key-pill hidden" id="key-badge-${stmt.id}">Hamis számjegy: ${stmt.digit}</span>` : ""}
             </div>
             <select id="ans-${stmt.id}">
@@ -1141,7 +1146,7 @@
           ${taskHtml}
         </div>
 
-        <button class="btn btn-check" onclick="checkStationAnswers()">
+        <button type="button" class="btn btn-check" onclick="checkStationAnswers()">
           🔍 Feladat ellenőrzése és a kódkulcs felfedése
         </button>
 
@@ -1161,7 +1166,7 @@
           <div class="lock-row">
             <input type="text" id="lock-code-input" placeholder="KÓD BEÍRÁSA..."
               onkeydown="if(event.key==='Enter') submitLockCode()" />
-            <button class="btn btn-unlock" onclick="submitLockCode()">
+            <button type="button" class="btn btn-unlock" onclick="submitLockCode()">
               🔓 Zár kinyitása
             </button>
           </div>
@@ -1208,7 +1213,7 @@
           <div class="order-left">
             <span class="drag-handle" title="Húzd a helyére">☰</span>
             <span class="order-num">${idx + 1}.</span>
-            <span style="font-size: 0.95rem; font-weight: 600;">${item.text}</span>
+            <span style="font-size: 0.95rem; font-weight: 600;">${escapeHtml(item.text)}</span>
           </div>
           <div class="order-controls">
             ${revealLetters
@@ -1366,9 +1371,13 @@
       if (st.type === "matching") {
         total = st.items.length;
         st.items.forEach(item => {
-          const val = document.getElementById(`ans-${item.id}`).value;
-          if (!val) unanswered = true;
-          if (val === item.correct) correctCount++;
+          const sel = document.getElementById(`ans-${item.id}`);
+          const val = sel ? sel.value : "";
+          if (val === "") {
+            unanswered = true;
+          } else if (Number(val) === item.correctId) {
+            correctCount++;
+          }
         });
       } else if (st.type === "grouping") {
         total = st.items.length;
@@ -1622,6 +1631,22 @@
       `);
       win.document.close();
     }
+
+    window.startEscapeRoom = startEscapeRoom;
+    window.restartCurrentStation = restartCurrentStation;
+    window.selectAllianceChoice = selectAllianceChoice;
+    window.moveOrderItem = moveOrderItem;
+    window.handleDragStart = handleDragStart;
+    window.handleDragOver = handleDragOver;
+    window.handleDragLeave = handleDragLeave;
+    window.handleDrop = handleDrop;
+    window.handleDragEnd = handleDragEnd;
+    window.handleWordClick = handleWordClick;
+    window.saveWordReplacement = saveWordReplacement;
+    window.checkStationAnswers = checkStationAnswers;
+    window.submitLockCode = submitLockCode;
+    window.downloadCertificate = downloadCertificate;
+    window.printCertificate = printCertificate;
   </script>
 </body>
 </html>
